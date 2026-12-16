@@ -16,6 +16,7 @@ ENTRY = (
 
 def main() -> None:
     assert 1 <= len(ENTRY) <= 200, len(ENTRY)
+    assert "\n" not in ENTRY, "one line only"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     target = Path(out_dir) / "entry.txt"
     target.parent.mkdir(parents=True, exist_ok=True)
